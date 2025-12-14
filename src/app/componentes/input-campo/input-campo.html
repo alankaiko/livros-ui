@@ -1,0 +1,11 @@
+<div class="campo-container">
+  <label class="campo-label">{{ labelText }}</label>
+  <input pInputText
+         [type]="type"
+         [placeholder]="placeholder"
+         [(ngModel)]="valor"
+         (ngModelChange)="onValueChange($event)"
+         [readonly]="readonly"
+         [disabled]="disabled"
+         class="w-full"/>
+</div>

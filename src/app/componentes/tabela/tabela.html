@@ -1,0 +1,83 @@
+<p-table #tabelaDados
+         class="tabela-dados-componente"
+         [value]="entidades"
+         [dataKey]="dataKey"
+         [columns]="colunas"
+         [lazy]="lazy"
+         [responsiveLayout]="responsiveLayout"
+         [showCurrentPageReport]="showCurrentPageReport"
+         [paginator]="paginator"
+         [styleClass]="styleClass"
+         [rows]="rows"
+         [rowHover]="rowHover"
+         [totalRecords]="totalRecords"
+         [exportHeader]="exportHeader"
+         (onLazyLoad)="onLazyLoad.emit($event)"
+         [selectionMode]="selectionMode"
+         [(selection)]="selection"
+         [globalFilterFields]="globalFilterFields"
+         currentPageReportTemplate="Visualizar {first} até {last} de um total de {totalRecords} registros">
+
+  <ng-template pTemplate="header">
+    <tr>
+      @if (verRef) {
+        <th class="window"
+            [width]="'4%'">
+
+          Ver
+        </th>
+      }
+
+      @for (coluna of colunas; track coluna.field) {
+        <th class="window"
+            [width]="coluna.width">
+                <span>
+                    {{ coluna.titulo }}
+                </span>
+        </th>
+      }
+
+      @if (acoesRef) {
+        <th class="window"
+            [width]="'10%'">
+
+          Ações
+        </th>
+      }
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-entidade let-columns="columns">
+    <tr>
+      @if (verRef) {
+        <td class="coluna-ver">
+          <ng-container>
+            <ng-template [ngTemplateOutlet]="verRef"
+                         [ngTemplateOutletContext]="{$implicit: entidade}">
+            </ng-template>
+          </ng-container>
+        </td>
+      }
+
+      @for (coluna of colunas; track coluna.field) {
+        <td>
+          <span>{{ getValorDoCampo(entidade, coluna) }}</span>
+        </td>
+      }
+
+      @if (acoesRef) {
+        <td class="coluna-acoes">
+          <ng-container>
+            <ng-template [ngTemplateOutlet]="acoesRef"
+                         [ngTemplateOutletContext]="{$implicit: entidade}">
+            </ng-template>
+          </ng-container>
+        </td>
+      }
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage">
+    Lista não encontrada.
+  </ng-template>
+</p-table>

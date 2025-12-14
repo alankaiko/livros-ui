@@ -1,0 +1,13 @@
+<div class="campo-container">
+  <label class="campo-label">{{ labelText }}</label>
+  <p-inputMask [mask]="mask"
+               [placeholder]="placeholder"
+               [(ngModel)]="valor"
+               (ngModelChange)="onValueChange($event)"
+               [readonly]="readonly"
+               [disabled]="disabled"
+               [slotChar]="slotChar"
+               [autoClear]="autoClear"
+               styleClass="w-full">
+  </p-inputMask>
+</div>

@@ -1,0 +1,81 @@
+<caixa-dialogo [(exibir)]="exibir"
+               [modal]="true"
+               [style]="{width: '50%'}"
+               (onShow)="onShow()"
+               (exibirChange)="onHide()">
+
+  <ng-template #corpo>
+    <div class="grid m-0">
+      <div class="col-12 grid m-0">
+        <label class="titulo-label col-12 container-de-campos">Cadastro de Livro</label>
+
+        <div class="col-2 container-de-campos">
+          <input-campo [labelText]="'Código'"
+                       [placeholder]="'Código'"
+                       [(valor)]="livro.idLivro"
+                       [readonly]="true">
+          </input-campo>
+        </div>
+
+        <div class="col-5 container-de-campos">
+          <input-campo [labelText]="'Título'"
+                       [placeholder]="'Digite o título'"
+                       [(valor)]="livro.titulo">
+          </input-campo>
+        </div>
+
+        <div class="col-5 container-de-campos">
+          <input-campo [labelText]="'Edição'"
+                       [type]="'number'"
+                       [(valor)]="livro.edicao">
+          </input-campo>
+        </div>
+
+        <div class="col-5 container-de-campos">
+          <input-mask-campo [labelText]="'Ano Publicação'"
+                            mask="9999"
+                            [(valor)]="livro.anoPublicacao"
+                            placeholder="0000">
+          </input-mask-campo>
+        </div>
+
+        <div class="col-6 container-de-campos">
+          <multi-select-campo [labelText]="'Autores'"
+                              [options]="autoresDisponiveis"
+                              [(valor)]="autoresSelecionados"
+                              optionLabel="nome"
+                              optionValue="idAutor"
+                              placeholder="Selecione os autores">
+          </multi-select-campo>
+        </div>
+
+        <div class="col-6 container-de-campos">
+          <multi-select-campo [labelText]="'Assuntos'"
+                              [options]="assuntosDisponiveis"
+                              [(valor)]="assuntosSelecionados"
+                              optionLabel="descricao"
+                              optionValue="idAssunto"
+                              placeholder="Selecione os assuntos">
+          </multi-select-campo>
+        </div>
+
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template #rodape>
+    <div class="rodape-dialog grid">
+      <div class="col-12 flex justify-content-end">
+        <botao label="Salvar"
+               severity="success"
+               (onClick)="salvar()">
+        </botao>
+
+        <botao label="Cancelar"
+               [text]="true"
+               (onClick)="cancelar()">
+        </botao>
+      </div>
+    </div>
+  </ng-template>
+</caixa-dialogo>

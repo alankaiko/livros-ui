@@ -1,0 +1,14 @@
+<div class="campo-container">
+  <label class="campo-label">{{ labelText }}</label>
+  <p-multiSelect [options]="options"
+                 [(ngModel)]="valor"
+                 (ngModelChange)="onValueChange($event)"
+                 [optionLabel]="optionLabel"
+                 [optionValue]="optionValue"
+                 [placeholder]="placeholder"
+                 [disabled]="disabled"
+                 [display]="display"
+                 [style]="{'width': '100%'}"
+                 appendTo="body">
+  </p-multiSelect>
+</div>

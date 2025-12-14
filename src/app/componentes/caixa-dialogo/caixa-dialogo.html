@@ -1,0 +1,26 @@
+<p-dialog [(visible)]="exibir"
+          (onHide)="onHide()"
+          [style]="style"
+          [closeOnEscape]="false"
+          (onShow)="onShow.emit()"
+          [modal]="modal">
+
+  @if (topo) {
+    <ng-template pTemplate="header">
+      <ng-container [ngTemplateOutlet]="topo"></ng-container>
+    </ng-template>
+  }
+
+  @if (corpo) {
+    <ng-template pTemplate="content">
+      <ng-container [ngTemplateOutlet]="corpo"></ng-container>
+    </ng-template>
+  }
+
+  @if (rodape) {
+    <ng-template pTemplate="footer">
+      <ng-container [ngTemplateOutlet]="rodape"></ng-container>
+    </ng-template>
+  }
+
+</p-dialog>

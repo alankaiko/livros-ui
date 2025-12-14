@@ -1,0 +1,43 @@
+<div class="conteudo-total window">
+  <div class="grid conteudo-geral">
+    <tabela [entidades]="livros"
+            [colunas]="colunaLivros"
+            [dataKey]="'idLivro'"
+            [rows]="itensPorPagina"
+            [paginator]="true"
+            [lazy]="true"
+            [totalRecords]="totalRegistros"
+            (onLazyLoad)="mudarPagina($event)"
+            [rowHover]="true">
+
+      <ng-template #acoes let-item>
+        <botao (click)="alterar(item.idLivro)"
+               [label]="'Alterar'">
+        </botao>
+
+        <botao (click)="excluir(item)"
+               [label]="'Excluir'"
+               [style]="{marginLeft: '2px'}">
+        </botao>
+      </ng-template>
+    </tabela>
+  </div>
+
+  <div class="rodape">
+    <botao label="Cadastrar"
+           (click)="cadastrar()">
+    </botao>
+
+    @if (totalRegistros > 0) {
+      <botao label="Emitir PDF"
+             (click)="emitirPdf()"
+             [style]="{marginLeft: '10px'}">
+      </botao>
+    }
+  </div>
+</div>
+
+<cad-livros [(exibir)]="displayCadastrar"
+            [codigoLivro]="codigoLivro"
+            (aoSalvar)="carregarLivros()">
+</cad-livros>

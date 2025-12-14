@@ -1,0 +1,36 @@
+<div class="conteudo-total window">
+  <div class="grid conteudo-geral">
+    <tabela [entidades]="autores"
+            [colunas]="colunaAutores"
+            [dataKey]="'idAutor'"
+            [rows]="itensPorPagina"
+            [paginator]="true"
+            [lazy]="true"
+            [totalRecords]="totalRegistros"
+            (onLazyLoad)="mudarPagina($event)"
+            [rowHover]="true">
+
+      <ng-template #acoes let-item>
+        <botao (click)="alterar(item.idAutor)"
+               [label]="'Alterar'">
+        </botao>
+
+        <botao (click)="excluir(item)"
+               [label]="'Excluir'"
+               [style]="{marginLeft: '2px'}">
+        </botao>
+      </ng-template>
+    </tabela>
+  </div>
+
+  <div class="rodape">
+    <botao label="Cadastrar"
+           (click)="cadastrar()">
+    </botao>
+  </div>
+</div>
+
+<cad-autores [(exibir)]="displayCadastrar"
+             [codigoAutor]="codigoAutor"
+             (aoSalvar)="carregarAutores()">
+</cad-autores>

@@ -1,0 +1,36 @@
+<div class="conteudo-total window">
+  <div class="grid conteudo-geral">
+    <tabela [entidades]="assuntos"
+            [colunas]="colunaAssuntos"
+            [dataKey]="'idAssunto'"
+            [rows]="itensPorPagina"
+            [paginator]="true"
+            [lazy]="true"
+            [totalRecords]="totalRegistros"
+            (onLazyLoad)="mudarPagina($event)"
+            [rowHover]="true">
+
+      <ng-template #acoes let-item>
+        <botao (click)="alterar(item.idAssunto)"
+               [label]="'Alterar'">
+        </botao>
+
+        <botao (click)="excluir(item)"
+               [label]="'Excluir'"
+               [style]="{marginLeft: '2px'}">
+        </botao>
+      </ng-template>
+    </tabela>
+  </div>
+
+  <div class="rodape">
+    <botao label="Cadastrar"
+           (click)="cadastrar()">
+    </botao>
+  </div>
+</div>
+
+<cad-assuntos [(exibir)]="displayCadastrar"
+              [codigoAssunto]="codigoAssunto"
+              (aoSalvar)="carregarAssuntos()">
+</cad-assuntos>
